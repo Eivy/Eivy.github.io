@@ -26,3 +26,17 @@ Google Analyticsによるアクセス情報の取得および利用方法につ�
 
 * [Google アナリティクス利用規約](https://www.google.com/analytics/terms/jp.html)
 * [Google Googleポリシーと規約](https://policies.google.com/privacy?hl=ja&gl=jP)
+
+### Disqus(コメント機能)
+
+記事のページでは [Disqus](https://disqus.com/) が提供するコメント機能を表示しています。
+
+コメント欄を表示すると Disqus のスクリプトが読み込まれ、Disqus に対してクッキーやブラウザ情報、IPアドレスなどの非個人情報が自動送信されます。Disqus にログインした状態でコメントを投稿した場合は、アカウント情報とコメントの内容が Disqus に保存されます。
+
+これらの情報は Disqus によって管理され、その取り扱いには Disqus の規約が適用されます。当サイトはコメントの内容や Disqus によるデータの取り扱いについては責任を負いません。
+
+* [Disqus プライバシーポリシー](https://disqus.com/privacy-policy/)
+* [Disqus 利用規約](https://help.disqus.com/en/articles/1717102-terms-of-service)
+* [Disqusが使うCookieについて](https://help.disqus.com/en/articles/1717155-use-of-cookies)
+
+コメント機能を使用したくない場合は、ブラウザや広告ブロッカーで `disqus.com` へのリクエストをブロックするか、クッキーを無効にしてください。
