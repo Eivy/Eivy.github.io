@@ -2,37 +2,25 @@
 layout: default
 title: Tags
 ---
-<script src="https://cdn.jsdelivr.net/npm/vue"></script>
-<script>
-  document.body.onload = function() {
-    var data = {
-      {%- assign last_tag = site.tags | last -%}
-      {% for tag in site.tags %}
-        "{{ tag[0] }}": {
-          "page": [
-            {%- for page in tag[1] -%}
-            {"url": "{{ page.url }}", "title": "{{ page.title }}"}
-            {%- unless forloop.last -%},{%- endunless -%}
-            {%- endfor -%}
-          ]
-        }
-      {%- unless forloop.last -%},{%- endunless -%}
+<div id="tags">
+  {%- for tag in site.tags -%}
+  <section class="tag-group" data-tag="{{ tag[0] | escape }}">
+    <h3><i class="fas fa-tag"></i> {{ tag[0] | escape }}</h3>
+    <ul>
+      {%- for post in tag[1] -%}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></li>
       {%- endfor -%}
-    };
-    var path = location.search;
-    if (path.length > 0)
-      for (var t in data)
-        if (t !== path.substring(1))
-          delete data[t];
-    {% raw %}
-      let app = Vue.createApp({
-        data() {
-          return data;
-        },
-        template: '<div><div v-for="(t, v) in this.$data"><h3><i class="fas fa-tag"></i> {{v}}</h3><div v-for="p in t.page"><a :href=p.url>{{p.title}}</a></div></div></div>'
-      });
-      app.mount('#tags');
-    {% endraw %}
-  };
+    </ul>
+  </section>
+  {%- endfor -%}
+</div>
+
+<script>
+  (function () {
+    var selected = new URLSearchParams(window.location.search).keys().next().value;
+    if (!selected) return;
+    document.querySelectorAll("#tags .tag-group").forEach(function (group) {
+      group.hidden = group.getAttribute("data-tag") !== selected;
+    });
+  })();
 </script>
-<div id='tags'></div>

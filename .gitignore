@@ -1,3 +1,9 @@
 _site
 .sass-cache
+.jekyll-cache
 .jekyll-metadata
+.tags
+*.pid
+.DS_Store
+.bundle/
+vendor/

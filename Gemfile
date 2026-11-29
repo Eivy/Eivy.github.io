@@ -30,4 +30,8 @@ gem "wdm", "~> 0.1.0" if Gem.win_platform?
 
 gem "jemoji"
 
+# Local preview server only (1.8.2+ fixes the request-smuggling advisories).
 gem "webrick", "~> 1.8"
+
+# jekyll 4.2 requires csv, which is no longer a default gem in Ruby 3.4+.
+gem "csv"

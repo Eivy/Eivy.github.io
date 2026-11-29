@@ -8,7 +8,7 @@ layout: default
     <p class="post-meta">
       <div class='tags'>
       {% for tag in page.tags %}
-        <a class='tag' href="/tags?{{ tag }}"><i class="fas fa-tag"></i>{{ tag }}</a>
+        <a class='tag' href="/tags?{{ tag | cgi_escape }}"><i class="fas fa-tag"></i>{{ tag | escape }}</a>
       {% endfor %}
       </div>
       <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
@@ -16,7 +16,7 @@ layout: default
         {{ page.date | date: date_format }}
       </time>
       {% if page.author %}
-        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
+        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author | escape }}</span></span>
       {% endif %}
       {%- if site.repository -%}
       <a href="{{ site.repository }}/commits/master/{{ page.path }}"><i class="fas fa-history"></i> 履歴</a>
